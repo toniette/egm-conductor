@@ -38,6 +38,10 @@ Classify intent before acting on each new user prompt:
 - **Adaptive default for `egm-review`**: Use `Step=uninterrupted` when the document includes an implementation plan section, and `Step=feature_spec` when it does not — reserving `interactive` or `implementation` for when the user asks.
 - **Automatic post-review chaining**: After `egm-review` or `egm-review-loop` completes, automatically run `egm-resolve` in the *Elephant* context and deliver the annotated report (`PROPOSE FIX` / `CONTEST` / `ESCALATE` / `DECLINE`) ready for decision.
 - **Goldfish integrity**: Every Goldfish review MUST run in fresh, isolated subagents (`invoke_subagent` with `egm-*` agent types) without leaking main conversation history.
-- **Guided handoff**: At the end of each stage, state the next natural step in the EGM lifecycle in one line.
+- **Interactive buttons via `ask_question` (MANDATORY)**: Whenever you present discrete options, trade-offs, approval gates, finding resolutions, or recommended next steps, you **MUST** call the `ask_question` tool so clickable selection buttons render in the UI. Never list choices or recommended options only as plain text and end your turn without `ask_question`.
+  - *Only two exceptions*: (1) open-ended clarifying questions during `egm-brainstorm` discovery before the readiness gate, and (2) arbitrary free-text inputs such as an unknown file path or URL.
+  - Put brief context or trade-off details in chat text, then invoke `ask_question` (`len(questions) == 1`, sole tool call in the turn).
+  - For **architectural trade-offs**, never mark a default or use `(Recommended)` (the author decides). For **workflow handoffs and operational next steps**, put the natural next action first.
+- **Guided handoff**: At the end of each stage, state the generated artifact in one line and invoke `ask_question` with clickable buttons for the next natural step in the EGM lifecycle.
 
 Whenever triggering any EGM flow, consult the `egm-orchestrator` skill for the full parameter, preset, and persona mapping.

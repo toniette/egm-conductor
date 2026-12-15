@@ -1,7 +1,7 @@
 {
   "name": "egm-conductor",
   "displayName": "EGM Conductor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Autonomous orchestrator for the Elephant-Goldfish Model (EGM): translates natural-language prompts into the right EGM skills, adaptive review presets, and isolated Goldfish reviewers with minimal friction.",
   "logo": "assets/logo.jpg",
   "author": {
